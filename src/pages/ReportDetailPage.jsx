@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router'
-import { reports } from '../data/reports.js'
 
-function ReportDetailPage() {
+function ReportDetailPage({ reports }) {
   const { id } = useParams()
   const report = reports.find((item) => item.id === Number(id))
 

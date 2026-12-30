@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import ReportCard from '../components/ReportCard.jsx'
-import { reports } from '../data/reports.js'
+
 
 const FILTERS = ['전체', '통행 가능', '주의', '통행 불가']
 
-function ReportListPage() {
+function ReportListPage({ reports }) {
   const [filter, setFilter] = useState('전체')
 
   const visibleReports = reports.filter(
