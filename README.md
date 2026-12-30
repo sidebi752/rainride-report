@@ -114,6 +114,60 @@ src/
 | `cause` | 원인 (1~200자) |
 | `created_at` | 등록 시각 |
 
+## 배포 환경 동작 확인
+
+[배포 사이트](https://rainride-report.vercel.app/reports)에서 연습용 제보 하나를 등록하고, 수정하고, 삭제하며 확인했습니다.
+등록, 수정, 삭제 후의 화면은 페이지를 다시 불러온 뒤 캡처해, Supabase에 저장된 결과임을 확인했습니다.
+
+| 기능 | 확인한 결과 | 캡처 |
+|---|---|---|
+| 목록·등록 | 등록 후 목록에 새 카드가 생김 | [등록 후](docs/screenshots/deploy-1-create.jpg) |
+| 수정 화면 | 기존 내용이 채워진 폼에서 상태와 원인을 고침 | [수정 화면](docs/screenshots/deploy-2-edit.jpg) |
+| 상세·수정 | 수정 후 상세 페이지의 내용이 바뀜 | [수정 후](docs/screenshots/deploy-3-update.jpg) |
+| 삭제 | 삭제 후 목록에서 카드가 사라짐 | [삭제 후](docs/screenshots/deploy-4-delete.jpg) |
+
+### 등록 후
+
+![연습용 제보가 추가된 목록](docs/screenshots/deploy-1-create.jpg)
+
+### 수정 화면
+
+![상태와 원인을 고친 수정 폼](docs/screenshots/deploy-2-edit.jpg)
+
+### 수정 후
+
+![상태와 원인이 바뀐 상세 페이지](docs/screenshots/deploy-3-update.jpg)
+
+### 삭제 후
+
+![연습용 제보가 사라진 목록](docs/screenshots/deploy-4-delete.jpg)
+
+## 상태별 화면
+
+| 상태 | 나오는 조건 | 컴포넌트 |
+|---|---|---|
+| 로딩 | Supabase의 응답을 기다리는 동안 | `Loading` |
+| 오류 | 조회, 저장, 삭제 요청이 실패했을 때 | `ErrorState` |
+| 빈 화면 | 조건에 맞는 제보가 없거나 없는 번호일 때 | `EmptyState` |
+
+## state를 둔 위치
+
+| 위치 | state | 바뀌면 달라지는 화면 |
+|---|---|---|
+| `useReports` (`App`에서 사용) | 제보 목록, 조회 상태 | 목록과 상세 내용, 로딩·오류 안내 |
+| `ReportListPage` | 고른 필터 | 보이는 카드 |
+| `ReportForm` | 입력값, 오류, 저장 중 | 입력 칸, 오류 문구, 버튼 |
+| `ReportDetailPage` | 삭제 중, 삭제 오류 | 삭제 버튼, 오류 안내 |
+
+`useReports`의 `useEffect`는 의존성 배열이 `[]`라서 화면이 처음 나타날 때 제보를 불러옵니다.
+개발 중에는 `StrictMode`가 점검을 위해 한 번 더 실행할 수 있습니다.
+
+## 재사용 컴포넌트 (9개)
+
+- 상태 안내: `Loading`, `ErrorState`, `EmptyState`
+- 입력과 버튼: `Button`, `FormField`, `FilterButtons`, `ReportForm`
+- 제보 표시: `ReportCard`, `StatusBadge`
+
 ## 한계와 다음 계획
 
 - 로그인이 없어 누구나 모든 제보를 수정하고 삭제할 수 있습니다. 학습용이므로 개인정보를 넣지 않습니다.
