@@ -5,6 +5,7 @@ import './ReportFormPage.css'
 function ReportFormPage({ onAdd }) {
   const [form, setForm] = useState({ place: '', status: '', cause: '' })
   const [errors, setErrors] = useState({})
+  const [saving, setSaving] = useState(false)
   const navigate = useNavigate()
 
   function handleChange(event) {
@@ -13,7 +14,7 @@ function ReportFormPage({ onAdd }) {
     setErrors({ ...errors, [name]: '' })
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
 
     const newErrors = {}
@@ -27,12 +28,19 @@ function ReportFormPage({ onAdd }) {
       return
     }
 
-    onAdd({
-      place: form.place.trim(),
-      status: form.status,
-      cause: form.cause.trim(),
+    setSaving(true)
+    const ok = await onAdd({
+        place: form.place.trim(),
+        status: form.status,
+        cause: form.cause.trim(),
     })
-    navigate('/reports')
+    setSaving(false)
+
+    if (ok) {
+        navigate('/reports')
+    } else {
+        setErrors({ save: '저장하지 못했어요. 잠시 후 다시 눌러 주세요.' })
+    }
   }
 
   return (
@@ -55,8 +63,10 @@ function ReportFormPage({ onAdd }) {
         <label htmlFor="cause">원인</label>
         <input id="cause" name="cause" value={form.cause} onChange={handleChange} />
         {errors.cause && <p className="error" role="alert">{errors.cause}</p>}
-
-        <button type="submit">등록하기</button>
+        {errors.save && <p className="error" role="alert">{errors.save}</p>}
+        <button type="submit" disabled={saving}>
+            {saving ? '저장 중...' : '등록하기'}
+        </button>
       </form>
     </main>
   )
