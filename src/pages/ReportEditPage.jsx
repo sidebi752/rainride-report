@@ -1,4 +1,5 @@
-import { Link, useNavigate, useParams } from 'react-router'
+import { useNavigate, useParams } from 'react-router'
+import EmptyState from '../components/EmptyState.jsx'
 import ReportForm from '../components/ReportForm.jsx'
 
 function ReportEditPage({ reports, onUpdate }) {
@@ -9,8 +10,7 @@ function ReportEditPage({ reports, onUpdate }) {
   if (!report) {
     return (
       <main>
-        <h1>제보를 찾을 수 없어요</h1>
-        <p><Link to="/reports">목록으로 돌아가기</Link></p>
+        <EmptyState message="제보를 찾을 수 없어요." linkTo="/reports" linkText="목록으로 돌아가기" />
       </main>
     )
   }

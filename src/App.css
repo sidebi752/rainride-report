@@ -49,12 +49,29 @@
   padding: 16px;
 }
 
-.actions button {
-  padding: 6px 16px;
-  border: 1px solid #b42318;
+.button {
+  padding: 10px 20px;
+  border: 1px solid #1c6a9e;
   border-radius: 8px;
+  background: #1c6a9e;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button.danger-outline {
+  border-color: #b42318;
   background: transparent;
   color: #b42318;
-  font: inherit;
-  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.state-message {
+  padding: 24px 16px;
+  text-align: center;
 }

@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import Button from './Button.jsx'
+import ErrorState from './ErrorState.jsx'
+import FormField from './FormField.jsx'
 import './ReportForm.css'
 
 const EMPTY_FORM = { place: '', status: '', cause: '' }
@@ -41,29 +44,29 @@ function ReportForm({ initialValues = EMPTY_FORM, submitLabel, onSubmit }) {
     }
   }
 
-  return (
+    return (
     <form className="report-form" onSubmit={handleSubmit} noValidate>
-      <label htmlFor="place">장소</label>
-      <input id="place" name="place" maxLength={50} value={form.place} onChange={handleChange} />
-      {errors.place && <p className="error" role="alert">{errors.place}</p>}
+      <FormField id="place" label="장소" error={errors.place}>
+        <input id="place" name="place" maxLength={50} value={form.place} onChange={handleChange} />
+      </FormField>
 
-      <label htmlFor="status">상태</label>
-      <select id="status" name="status" value={form.status} onChange={handleChange}>
-        <option value="">골라 주세요</option>
-        <option value="통행 가능">통행 가능</option>
-        <option value="주의">주의</option>
-        <option value="통행 불가">통행 불가</option>
-      </select>
-      {errors.status && <p className="error" role="alert">{errors.status}</p>}
+      <FormField id="status" label="상태" error={errors.status}>
+        <select id="status" name="status" value={form.status} onChange={handleChange}>
+          <option value="">골라 주세요</option>
+          <option value="통행 가능">통행 가능</option>
+          <option value="주의">주의</option>
+          <option value="통행 불가">통행 불가</option>
+        </select>
+      </FormField>
 
-      <label htmlFor="cause">원인</label>
-      <input id="cause" name="cause" maxLength={200} value={form.cause} onChange={handleChange} />
-      {errors.cause && <p className="error" role="alert">{errors.cause}</p>}
+      <FormField id="cause" label="원인" error={errors.cause}>
+        <input id="cause" name="cause" maxLength={200} value={form.cause} onChange={handleChange} />
+      </FormField>
 
-      {errors.save && <p className="error" role="alert">{errors.save}</p>}
-      <button type="submit" disabled={saving}>
+      {errors.save && <ErrorState message={errors.save} />}
+      <Button type="submit" disabled={saving}>
         {saving ? '저장 중...' : submitLabel}
-      </button>
+      </Button>
     </form>
   )
 }

@@ -1,5 +1,9 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
+import Button from '../components/Button.jsx'
+import EmptyState from '../components/EmptyState.jsx'
+import ErrorState from '../components/ErrorState.jsx'
+import StatusBadge from '../components/StatusBadge.jsx'
 
 function ReportDetailPage({ reports, onDelete }) {
   const { id } = useParams()
@@ -11,8 +15,7 @@ function ReportDetailPage({ reports, onDelete }) {
   if (!report) {
     return (
       <main>
-        <h1>제보를 찾을 수 없어요</h1>
-        <p><Link to="/reports">목록으로 돌아가기</Link></p>
+        <EmptyState message="제보를 찾을 수 없어요." linkTo="/reports" linkText="목록으로 돌아가기" />
       </main>
     )
   }
@@ -35,18 +38,18 @@ function ReportDetailPage({ reports, onDelete }) {
   return (
     <main>
       <h1>{report.place}</h1>
-      <p>상태: {report.status}</p>
+      <StatusBadge status={report.status} />
       <p>원인: {report.cause}</p>
       <p>시간: {report.time}</p>
       <p>이용자 제보이며 공식 정보가 아닙니다.</p>
 
       <div className="actions">
         <Link to={`/reports/${report.id}/edit`}>수정</Link>
-        <button type="button" onClick={handleDelete} disabled={deleting}>
+        <Button variant="danger-outline" onClick={handleDelete} disabled={deleting}>
           {deleting ? '삭제 중...' : '삭제'}
-        </button>
+        </Button>
       </div>
-      {error && <p role="alert">{error}</p>}
+      {error && <ErrorState message={error} />}
 
       <p><Link to="/reports">목록으로 돌아가기</Link></p>
     </main>

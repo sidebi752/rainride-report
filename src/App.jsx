@@ -1,4 +1,4 @@
-import { BrowserRouter, NavLink, Route, Routes } from 'react-router'
+import { BrowserRouter, Route, Routes } from 'react-router'
 import HomePage from './pages/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ReportDetailPage from './pages/ReportDetailPage.jsx'
@@ -7,20 +7,21 @@ import ReportFormPage from './pages/ReportFormPage.jsx'
 import ReportListPage from './pages/ReportListPage.jsx'
 import { useReports } from './hooks/useReports.js'
 import './App.css'
+import ErrorState from './components/ErrorState.jsx'
+import Loading from './components/Loading.jsx'
+import SiteNav from './components/SiteNav.jsx'
 
 function App() {
   const { reports, status, addReport, updateReport, deleteReport } = useReports()
 
   return (
     <BrowserRouter>
-      <nav className="site-nav">
-        <NavLink to="/">홈</NavLink>
-        <NavLink to="/reports" end>제보 목록</NavLink>
-        <NavLink to="/reports/new">제보하기</NavLink>
-      </nav>
+      <SiteNav />
 
-      {status === 'loading' && <p>제보를 불러오는 중이에요...</p>}
-      {status === 'error' && <p role="alert">제보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>}
+      {status === 'loading' && <Loading message="제보를 불러오는 중이에요..." />}
+      {status === 'error' && (
+        <ErrorState message="제보를 불러오지 못했어요." onRetry={() => window.location.reload()} />
+      )}
       {status === 'success' && (
         <Routes>
           <Route path="/" element={<HomePage />} />
