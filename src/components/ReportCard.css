@@ -1,23 +1,32 @@
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 16px;
+.report-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 16px;
+  list-style: none;
 }
 
-.filter-button {
-  padding: 6px 16px;
+.report-card {
+  padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-h);
-  font: inherit;
-  cursor: pointer;
+  border-radius: 12px;
+  text-align: left;
 }
 
-.filter-button[aria-pressed='true'] {
-  border-color: #1c6a9e;
-  background: #1c6a9e;
-  color: #ffffff;
+.report-card a {
+  color: inherit;
 }
+
+.badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ok { background: #e2f4ea; color: #1d7a45; }
+.warn { background: #fdf1d8; color: #8a5a00; }
+.danger { background: #fde4e1; color: #b42318; }

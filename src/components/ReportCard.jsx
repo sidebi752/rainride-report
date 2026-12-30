@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import './ReportCard.css'
 
 const STATUS_CLASS = {
@@ -9,7 +10,7 @@ const STATUS_CLASS = {
 function ReportCard({ report }) {
   return (
     <li className="report-card">
-      <h2>{report.place}</h2>
+      <h2><Link to={`/reports/${report.id}`}>{report.place}</Link></h2>
       <span className={`badge ${STATUS_CLASS[report.status]}`}>
         {report.status}
       </span>
