@@ -1,58 +1,15 @@
-import { useEffect, useState } from 'react'
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router'
 import HomePage from './pages/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ReportDetailPage from './pages/ReportDetailPage.jsx'
+import ReportEditPage from './pages/ReportEditPage.jsx'
 import ReportFormPage from './pages/ReportFormPage.jsx'
 import ReportListPage from './pages/ReportListPage.jsx'
-import { supabase } from './lib/supabaseClient.js'
+import { useReports } from './hooks/useReports.js'
 import './App.css'
 
-function toReport(row) {
-  const time = new Date(row.created_at).toLocaleString('ko-KR', {
-    dateStyle: 'short',
-    timeStyle: 'short',
-  })
-  return { ...row, time }
-}
-
 function App() {
-  const [reports, setReports] = useState([])
-  const [status, setStatus] = useState('loading')
-
-  useEffect(() => {
-    async function loadReports() {
-      const { data, error } = await supabase
-        .from('reports')
-        .select('*')
-        .order('created_at', { ascending: false })
-
-      if (error) {
-        console.error(error)
-        setStatus('error')
-        return
-      }
-      setReports(data.map(toReport))
-      setStatus('success')
-    }
-
-    loadReports()
-  }, [])
-
-  async function addReport(newReport) {
-    const { data, error } = await supabase
-      .from('reports')
-      .insert(newReport)
-      .select()
-      .single()
-
-    if (error) {
-      console.error(error)
-      return false
-    }
-    setReports([toReport(data), ...reports])
-    return true
-  }
+  const { reports, status, addReport, updateReport, deleteReport } = useReports()
 
   return (
     <BrowserRouter>
@@ -69,7 +26,8 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/reports" element={<ReportListPage reports={reports} />} />
           <Route path="/reports/new" element={<ReportFormPage onAdd={addReport} />} />
-          <Route path="/reports/:id" element={<ReportDetailPage reports={reports} />} />
+          <Route path="/reports/:id" element={<ReportDetailPage reports={reports} onDelete={deleteReport} />} />
+          <Route path="/reports/:id/edit" element={<ReportEditPage reports={reports} onUpdate={updateReport} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       )}

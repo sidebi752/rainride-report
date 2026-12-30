@@ -40,3 +40,21 @@
   font-weight: 700;
   text-decoration: underline;
 }
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.actions button {
+  padding: 6px 16px;
+  border: 1px solid #b42318;
+  border-radius: 8px;
+  background: transparent;
+  color: #b42318;
+  font: inherit;
+  cursor: pointer;
+}
